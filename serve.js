@@ -1,7 +1,8 @@
 // Tiny zero-dependency static server for local play.
-//   node serve.js   ->   http://localhost:8765
+//   node serve.js   ->   http://localhost:8765, or the next port up if another program has that one
 // Sends no-store headers so edits show up on a plain reload.
 const http = require('http');
+const net = require('net');
 const fs = require('fs');
 const path = require('path');
 
@@ -14,7 +15,8 @@ const TYPES = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2'
 };
 
 function handle(req, res) {
@@ -33,8 +35,29 @@ function handle(req, res) {
   });
 }
 
+// Is anybody answering there already? Asking is safer than just trying to listen: Windows lets two
+// programs share a port, and then it is anyone's guess which of them the browser ends up with.
+function taken(port, then) {
+  const s = net.connect({ port: port, host: '127.0.0.1' });
+  const done = (yes) => { s.destroy(); then(yes); };
+  s.setTimeout(400, () => done(false));
+  s.on('connect', () => done(true)).on('error', () => done(false));
+}
+
 // Loopback only (never exposed to the LAN), on both IPv4 and IPv6 so "localhost" works either way.
-http.createServer(handle).listen(PORT, '127.0.0.1', () => {
-  console.log('Bridge Brigade running at http://localhost:' + PORT);
-});
-http.createServer(handle).on('error', () => {}).listen(PORT, '::1');
+function start(port, left) {
+  const next = () => {
+    if (left > 0) { start(port + 1, left - 1); return; }
+    console.error('Port ' + port + ' is in use by another program. Set PORT to a free one and try again.');
+    process.exit(1);
+  };
+  taken(port, (yes) => {
+    if (yes) { next(); return; }
+    http.createServer(handle).on('error', next).listen(port, '127.0.0.1', () => {
+      http.createServer(handle).on('error', () => {}).listen(port, '::1');
+      console.log('Bridge Brigade running at http://localhost:' + port);
+      if (port !== PORT) console.log('(Port ' + PORT + ' is busy. The browser keeps a separate save for every port: Settings in the game has a code to carry yours over.)');
+    });
+  });
+}
+start(PORT, process.env.PORT ? 0 : 20);

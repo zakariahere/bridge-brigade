@@ -36,20 +36,20 @@ jobs:
 
       - name: Check every script parses
         run: |
-          for f in js/*.js serve.js .dev/autopilot.js; do
+          for f in js/*.js serve.js .dev/*.js; do
             node --check "$f"
           done
 
       - name: Package the game
         run: |
           mkdir -p dist/bridge-brigade
-          cp -r index.html style.css serve.js js dist/bridge-brigade/
+          cp -r index.html style.css serve.js js fonts dist/bridge-brigade/
           if [[ -f LICENSE ]]; then cp LICENSE dist/bridge-brigade/; fi
           {
             echo "Bridge Brigade ${VERSION}"
             echo
             echo "Run:   node serve.js"
-            echo "Open:  http://localhost:8765"
+            echo "Open:  the address it prints, http://localhost:8765 unless that is taken"
             echo
             echo "Node only serves the folder: any static file server works, and there is nothing to install."
             echo "https://github.com/${GITHUB_REPOSITORY}"

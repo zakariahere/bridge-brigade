@@ -3,12 +3,12 @@
 **Grow the squad. Hold the bridge. Slay the kaiju.**
 
 A 3D crowd-runner that lives in a browser tab. Your squad runs up a suspension bridge and fires on
-its own. All you do is steer: through the gates that grow it, away from the ones that shrink it,
-and out of the way when the monster at the end of the bridge opens its mouth.
+its own. All you do is steer: through the gates that grow it, into the door with the perk you want,
+and out of the way when the kaiju at the end of the bridge opens its mouth.
 
-No install, no build step, no network, no asset files. Open it and play.
+No install, no build step, no network. Open it and play.
 
-![The boss Rimefang, the Glacier King, makes its entrance over a snowy bridge](docs/screenshots/01-boss-entrance-rimefang.png)
+![The title screen: a grinning, glowing Duskmaw looms over the bridge behind a small squad and its flag](docs/screenshots/01-menu.jpg)
 
 ## Play
 
@@ -16,10 +16,11 @@ No install, no build step, no network, no asset files. Open it and play.
 node serve.js
 ```
 
-Then open <http://localhost:8765>.
+Then open the address it prints. That is <http://localhost:8765>, or the next free port if something
+else is using that one.
 
 Node is only there to serve the folder. Any static file server does the job, and there is nothing
-to install: three.js is vendored in `js/vendor/`, so the game works offline.
+to install: three.js and the two fonts are in the repository, so the game works offline.
 
 Every tagged version is also on the [Releases page](https://github.com/zakariahere/bridge-brigade/releases)
 as a zip you can unpack and run the same way.
@@ -28,110 +29,164 @@ as a zip you can unpack and run the same way.
 
 | | |
 |---|---|
-| **Mouse** | Move the cursor. The squad follows it. |
-| **Touch** | Drag anywhere. |
-| **Keyboard** | `A` / `D` or `←` / `→` to steer, `Esc` or `P` to pause |
+| **Mouse** | Move the cursor and the squad follows it. Click for your special. |
+| **Touch** | Drag anywhere to steer. Tap the round button for your special, or tap a perk card to walk to its door. |
+| **Keyboard** | `A` / `D` or `←` / `→` to steer, `1` `2` `3` to pick a door, `Space` for your special, `Esc` or `P` to pause |
 | **Menu** | `Enter` or `Space` to play, `←` / `→` to pick a level |
 
 ## What's in it
 
-- **Gates.** Blue ones grow the squad (`+8`, `×2`), red ones shrink it. They come in pairs, so you
-  choose. Some start red and climb as you shoot them. From level 4, some pairs slide: the line
-  between them moves, and the good gate keeps getting wider and narrower.
-- **Barrels.** Shoot the number down to zero for what is inside: fire rate, damage, multi-shot,
-  recruits, coins, a bomb, a gunship drone, a deep freeze, an energy shield, or a caged kaiju that
-  fights on your side. Run into a barrel instead and it costs you part of the squad.
-- **Hordes.** Walkers, runners, brutes, and bloaters. Bloaters explode when they die and take their
-  neighbours with them, so one good shot can ripple through a whole crowd.
-- **A boss on every bridge.** It breathes a beam down half the road, lobs fireballs that land where
-  the circles are, sends waves of minions, and gets angry at half health.
-- **Six biomes**, a new one every two levels, each with its own weather, sea, skyline and kaiju:
-  Sunny Strait, Sunset Sound, Frostbite Bay, Midnight Crossing, Stormfront and Cinder Sea.
-- **A sea that is really there.** It mirrors the bridge, the ships and the monster, and takes
-  their shadows. Container ships and dinghies sail past, each with its own wake.
-- **Combos, stars and upgrades.** Kill streaks pay bonus coins. Coins buy five permanent upgrades.
-  Each level is rated one to three stars by how much of your squad survives, and any level you have
-  unlocked can be replayed from the menu.
+**On the bridge**
 
-Levels are generated from a seed, so they never run out and level 12 is the same level 12 every time.
-Progress is kept in the browser's local storage.
+- **Gates.** Blue ones grow the squad (`+8`, `×2`), red ones shrink it. Some start red and climb as
+  you shoot them. From level 4 some pairs slide, so the good gate keeps getting wider and narrower.
+- **Hordes of up to 170**: walkers, runners, brutes, bloaters that take their friends with them,
+  bulwarks behind a shell that has to crack first, and spitters that lob acid. Now and then a golden
+  runner sprints ahead of you with its pockets full.
+- **Barrels.** Shoot the number down to zero for what is inside: firepower, recruits, coins, a bomb,
+  a drone, a deep freeze, a shield, or a caged kaiju called Riku who fights on your side.
+- **A kaiju on every bridge.** Six of them, each with its own moves: beams that rake half the road,
+  fireballs, shockwaves, tentacles, lightning that follows you. At half health it gets angry. After a
+  big attack it is worn out, and every hit counts double.
+
+**In every run**
+
+- **27 perks, behind doors.** Each set of doors offers three and you run through one: ricochets, saw
+  blades, a tesla coil, a beam from orbit, a walking mech. Most can be taken three times.
+- **Six fusions.** Hold the right two perks and a door may offer to melt them together. Rockets and
+  fire rounds make napalm. A mech with flame jets becomes a dragon.
+- **A special that charges as you fight**, a different one for each of the five commanders. Sarge
+  carpet-bombs the bridge. Frost freezes all of it. Little Riku calls in a full-size kaiju.
+- **Combos.** Kills in a row pay up to 40% more coins, and every step up adds another layer to the
+  music. Three seconds without a kill and it is gone.
+
+**Between runs**
+
+- **Five upgrades** to spend coins on, right there on the results page.
+- **Three missions at a time**, and **ranks** that open new perks, commanders, uniforms and modes.
+- **Endless**, bridge after bridge until the squad falls, and a **daily bridge** with its own twist,
+  the same for everybody that day.
+- **A front page for every run.** The Kaiju Gazette prints how it went, with a photo of the moment.
+- **A scrapbook** of every monster and kaiju you have met.
+
+Levels are generated from a seed, so they never run out and level 12 is the same level 12 every
+time. Any level you have reached can be replayed for more stars. Progress is kept in the browser, and
+Settings has a code to carry it to another one.
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![A container ship passes a suspension bridge on a bright blue sea, mirrored in the water](docs/screenshots/07-sunny-strait-ship.png) | ![A beam of fire rakes the left half of the bridge at sunset](docs/screenshots/02-breath-beam-duskmaw.png) |
-| Sunny Strait. The ship is mirrored in the sea, and the bridge throws its shadow on the water. | The breath beam rakes one half of the bridge. Stand on the other half. |
-| ![A night battle with a boss, a gunship drone and two red landing circles around the squad](docs/screenshots/03-fireball-volley.png) | ![A shielded squad on a bridge over a sea of lava, with a blue kaiju fighting a horde ahead](docs/screenshots/04-cinder-sea-kaiju-ally-shield.png) |
-| A fireball volley at night. Each red circle marks where one is about to land. | Cinder Sea: a freed kaiju charges the horde for you, a 38 kill combo, a shield dome over the squad. |
-| ![A squad of 239 on a rain-slicked bridge with a container ship passing on each side](docs/screenshots/05-stormfront-container-ships.png) | ![Victory card showing three stars and the run's stats over an icy sea](docs/screenshots/06-victory-stars.png) |
-| Stormfront: rain on a wet road, and container ships passing on both sides with their lights on. | Three stars for bringing most of the squad home. |
+| ![A squad of forty fires fire rounds and rockets into a horde on a bright blue morning, with a kaiju wading in the bay](docs/screenshots/02-horde.jpg) | ![Three perk cards float above three glowing doors at sunset](docs/screenshots/03-perk-doors.jpg) |
+| Sunny Strait, level 13. The one in the bay is waiting for you at the far end. | Lucky shots, Ricochet or Golden touch? You have about two seconds. |
+| ![Umbrax, a purple tentacled kaiju, rakes one side of the bridge with a beam at night](docs/screenshots/04-umbrax-beam.jpg) | ![Rain on a green-grey sea, a wall of plus-one gates and a combo of over a hundred and fifty](docs/screenshots/05-stormfront.jpg) |
+| Midnight Crossing. Umbrax takes the right half of the road, so be on the left half. | Stormfront, and a combo worth protecting. |
+| ![Cinderking, a horned and winged dragon, stands over the road above a sea of lava, facing a squad of a hundred and fifty](docs/screenshots/06-cinderking.jpg) | ![The results page: a newspaper front page with a halftone photo, next to coins, rank, missions and upgrades](docs/screenshots/07-front-page.jpg) |
+| Cinder Sea. A hundred and fifty soldiers, a mech, a drone, and Cinderking. | The Kaiju Gazette. Medics run out of plasters. |
 
 ## How it is built
 
 Plain JavaScript and [three.js](https://threejs.org) r149, loaded with ordinary `<script>` tags.
 There is no bundler and no dependency to install.
 
-Nothing is loaded from disk except code. The soldiers, monsters and bridge are assembled from
-boxes, spheres and cones. Textures are drawn onto canvases at start-up. Every sound, the music
-included, is synthesised with WebAudio.
+Apart from code, the only files the game loads are two fonts. Soldiers, monsters and kaiju are
+sculpted from formulas at start-up, textures are painted onto canvases or worked out in shaders, and
+every sound, the music included, is synthesised with WebAudio.
 
-### How the picture gets its depth
+### How the picture is made
 
-Simple shapes only look solid if the light treats them as solid. Five things do that here:
+- **Kaiju with skin.** Each one is a list of soft shapes, balls and tapered limbs, melted into a
+  single smooth surface and hung on a skeleton. Scales, cracks and glowing veins are drawn by the
+  shader. The next kaiju is sculpted in the background, a millisecond or so per frame.
+- **A crowd in a handful of draw calls.** Soldiers and small monsters are instanced, and the graphics
+  card swings their arms and legs. Shadows and reflections use a rougher copy with a sixth of the
+  triangles, which nobody can tell from the real one.
+- **Light you can see.** The whole picture is worked out in high dynamic range, so fire, tracers and
+  lava are really brighter than white. A film curve brings it back, with bloom, ambient occlusion,
+  a grade per biome, and depth of field for the menu and the kaiju's entrance.
+- **Two mirrors.** The sea reflects the bridge, the ships and the kaiju, bent by its own waves. When
+  the road is wet, so does the road.
+- **Smoothness first.** A machine that cannot hold 60 frames a second gives up the wet road, a little
+  resolution, the sea mirror and the occlusion, in that order, and gets them back if that did not
+  help. Phones start with a lighter picture. All seventy or so shaders are built side by side while
+  the curtain is down, so nothing stutters the first time it explodes.
 
-- **Light from the side.** The sun stands ahead and well to the right, so the three faces of a box
-  you can see are three different brightnesses. A cool fill light from the left keeps the shaded
-  side from going flat.
-- **Shadows on everything near the bridge**, the sea included. One shadow map covers some sixty
-  units either side and slides along with the squad in whole-texel steps, so edges never shimmer.
-- **Ambient occlusion.** The soft shade where a barrel meets the road or two containers touch is
-  worked out from the depth of each pixel alone. No model had to change to get it.
-- **A mirror in the sea.** Once a frame the scene is drawn again from a camera flipped below the
-  waterline, and the water reflects that picture, bent by its own waves.
-- **Gloss and rim.** Surfaces carry a highlight where they mirror the sun and a little sky colour
-  where they turn edge-on. Both slide as the camera moves, which the eye reads as a real surface.
+### How the menus are made
 
-The menu and the boss's entrance are also shot with a shallow depth of field. Phones skip the
-mirror and use a smaller shadow map, and any machine that cannot hold its frame rate gives up the
-mirror and then the occlusion on its own.
+The menus, perk cards and results look like something printed: a monster film poster, a rubber stamp,
+a picture card, and the extra edition of a newspaper.
+
+- **Plain HTML and CSS over the canvas**, without a single image file. The pictograms are drawn in
+  code, the little portraits are the game's own models, and the cards, stamps and zigzag curtain are CSS.
+- **A real photo on the front page.** When a run ends, the game takes the picture on screen, crops it
+  to the kaiju or the squad, pushes the contrast and prints it in dots, like a newspaper would.
+- **Few colours, named once.** Ink, paper, red, yellow and the rest stand at the top of `style.css`.
+- **Two typefaces, cut down to 44 KB.** They hold basic Latin and the characters the game uses. After
+  adding any other character, run `python .dev/fonts.py` with the folder that has the two original
+  `.ttf` files, or the browser borrows the character from another font.
+
+### How it sounds
+
+There are six tunes, one per biome, and they build with your combo: first the drums, then the melody,
+then the brass. The kaiju gets a faster version of its own, and in slow motion everything sounds as
+if it were under water. Loud things push the music down for a moment, so a hundred rifles and an
+explosion never turn to mush.
+
+### Files
 
 | File | What it does |
 |---|---|
-| `js/config.js` | Tunables, upgrades, enemies, biomes and the level generator. Data only. |
-| `js/game.js` | The simulation: squad, bullets, enemies, gates, barrels, boss. No rendering. |
-| `js/world.js` | Renderer, camera, lights and shadows, sky, sea and its reflections, bridge, weather and scenery. |
-| `js/actors.js` | Everything that moves, drawn as instanced meshes. |
-| `js/post.js` | Ambient occlusion, depth of field, HDR bloom and the colour grade. |
-| `js/audio.js` | Synthesised sound effects and music. |
-| `js/ui.js` | Menus and the HUD, as plain DOM over the canvas. |
-| `js/main.js` | Boot, the frame loop and input. |
-| `js/util.js` | Small helpers and the save file. |
+| `js/config.js` | Tunables, upgrades, monsters, biomes and the level generator. Data only. |
+| `js/meta.js` | Perks, commanders, uniforms, ranks, missions and the daily bridge. Data only. |
+| `js/game.js` | The simulation: squad, bullets, monsters, gates, perks, kaiju. No rendering. |
+| `js/world.js` | Renderer, camera, light and the bridge. |
+| `js/sky.js`, `js/sea.js`, `js/scenery.js`, `js/themes.js` | Sky, water and mirrors, everything around the bridge, and the art direction of each biome. |
+| `js/crowd.js`, `js/sculpt.js`, `js/kaiju.js`, `js/props.js` | Soldiers and monsters, the sculpting itself, the six kaiju and Riku, and things on the road. |
+| `js/actors.js`, `js/fx.js` | Draws what the simulation says is there, and everything that burns, sparks or explodes. |
+| `js/gfx.js`, `js/post.js` | Materials and colour, and what happens to the picture after it is drawn. |
+| `js/audio.js` | Sound effects and music. |
+| `js/ui.js`, `js/icons.js`, `js/portraits.js` | Menus, HUD and results as plain DOM over the canvas, the pictograms, and the little portraits. |
+| `js/main.js`, `js/util.js` | Boot, the frame loop and input. Small helpers and the save. |
 
-The simulation never touches three.js. That split is what makes the game testable without drawing
-a single frame.
+The simulation never touches three.js. It says what happened, and the rest of the code shows it.
+That split is what makes the game testable without drawing a single frame.
 
 ## Testing with the autopilot
 
-`.dev/autopilot.js` is a test-only bot that plays levels on its own. Load it from the browser
-console while the game is open:
+`.dev/` holds the tools the game was tuned with. None of them ship in a release. Load them from the
+browser console while the game is open:
 
 ```js
-await new Promise(function (done) {
-  const s = document.createElement('script');
-  s.src = '.dev/autopilot.js';
-  s.onload = done;
-  document.head.appendChild(s);
-});
+(0, eval)(await (await fetch('/.dev/boot.js')).text());
+await __boot(true);
 
-__auto(5);                      // play level 5 without rendering, return a summary
-__rate([1, 5, 10], __exp, 8);   // win rate over 8 runs of each level
-__live(true);                   // watch it steer the real game
+__auto(5);                         // play level 5 without rendering, return a summary
+__career(12).runs;                 // play from a fresh save, buying upgrades, with human reactions
+__play(7, g => g.boss.active);     // stop level 7 the moment the kaiju shows up, and look around
+await __cost(30);                  // where does the time of a frame go?
 ```
 
-A headless run takes a few dozen milliseconds, which makes it practical to measure win rates
-before and after a balance change. Loading the autopilot switches saving off in that tab, so test
-runs never touch real progress.
+A run without a picture takes a few dozen milliseconds, which makes it practical to measure win
+rates before and after a balance change. Loading the helpers switches saving off in that tab, so
+test runs never touch real progress.
+
+What the tools are for:
+
+| Tool | What it does |
+|---|---|
+| `autopilot.js` | Plays the game by itself, with or without a picture, and says how it went. |
+| `tune.js` | The balance bench: whole careers for each setting, and where runs end. |
+| `cost.js` | Draws one moment over and over with a part switched off, to show what that part costs. |
+| `stage.js`, `view.js`, `boom.js` | Close-ups of a model, stills of any moment, an explosion step by step. |
+| `listen.js`, `harmony.js` | Play the soundtrack without a loudspeaker and measure how loud it is, and find notes that rub against their chord. |
+| `shots.js`, `studio.js` | Take the pictures on this page, and play in real time in an invisible Chrome. |
+| `boot.js`, `lab.js` | Load the helpers into the page, with shortcuts for the console. |
+| `fonts.py` | Cuts the two typefaces down to the characters in use. |
+
+The pictures on this page are taken the same way, by a script that drives an invisible Chrome. With
+the game being served, `node .dev/studio.js photos` takes them again. `node .dev/studio.js play 3`
+is the dress rehearsal: three runs from an empty save, in real time, with real clicks on the real
+buttons, and a report on every frame that came late.
 
 ## Releasing
 
@@ -149,4 +204,7 @@ tab does a dry run: same checks and packaging, nothing published.
 ## Credits
 
 - [three.js](https://threejs.org) r149, MIT licensed, vendored in `js/vendor/`.
+- [Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One) and
+  [M PLUS Rounded 1c](https://fonts.google.com/specimen/M+PLUS+Rounded+1c), under the SIL Open Font
+  License (in `fonts/`), cut down to the characters the game uses.
 - Written with [Claude Code](https://claude.com/claude-code).
