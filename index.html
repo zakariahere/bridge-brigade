@@ -2,111 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1a2e">
+<meta name="description" content="Grow the squad, hold the bridge, slay the kaiju. A crowd-runner that plays in the browser.">
 <title>Bridge Brigade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8352b'/%3E%3Cg fill='%23fff8e6'%3E%3Cpath d='M32 30c9 0 15 8 14 15-1 6-6 8-14 8s-13-2-14-8c-1-7 5-15 14-15z'/%3E%3Cellipse cx='15' cy='29' rx='5' ry='8' transform='rotate(-24 15 29)'/%3E%3Cellipse cx='26' cy='19' rx='5' ry='9' transform='rotate(-6 26 19)'/%3E%3Cellipse cx='38' cy='19' rx='5' ry='9' transform='rotate(6 38 19)'/%3E%3Cellipse cx='49' cy='29' rx='5' ry='8' transform='rotate(24 49 29)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="c"></canvas>
 
-<div id="hurt"></div>
-<div id="frost"></div>
-<div id="flash"></div>
-<div id="floaters"></div>
-
-<!-- Boss entrance: letterbox bars and a name card over the fly-by -->
-<div id="cine">
-  <div class="cine-bar top"></div>
-  <div class="cine-bar bot"></div>
-  <div class="cine-card">
-    <div class="cine-warn">⚠ KAIJU SIGHTED ⚠</div>
-    <div class="cine-name" id="cine-name">BRINEJAW</div>
-    <div class="cine-title" id="cine-title">the Harbor Eater</div>
-  </div>
+<!-- Up from the first moment until everything is ready to be drawn (main.js): a kaiju's jaws, shut -->
+<div id="curtain" role="status">
+  <i class="jaw"></i><i class="jaw low"></i>
+  <svg viewBox="0 0 900 300" aria-hidden="true">
+    <defs><g id="foot"><ellipse cy="22" rx="30" ry="26"/><ellipse cy="-28" rx="11.5" ry="23"/><ellipse cx="-33" cy="-14" rx="11.5" ry="23" transform="rotate(-29 -33 -14)"/><ellipse cx="33" cy="-14" rx="11.5" ry="23" transform="rotate(29 33 -14)"/></g></defs>
+    <g transform="translate(64 104) rotate(83)"><use class="step" href="#foot"/></g><g transform="translate(174 196) rotate(97)"><use class="step" href="#foot"/></g><g transform="translate(284 104) rotate(83)"><use class="step" href="#foot"/></g><g transform="translate(394 196) rotate(97)"><use class="step" href="#foot"/></g><g transform="translate(504 104) rotate(83)"><use class="step" href="#foot"/></g><g transform="translate(614 196) rotate(97)"><use class="step" href="#foot"/></g><g transform="translate(724 104) rotate(83)"><use class="step" href="#foot"/></g><g transform="translate(834 196) rotate(97)"><use class="step" href="#foot"/></g>
+  </svg>
+  <b>Waking the kaiju</b>
 </div>
 
-<!-- In-game heads-up display -->
+<div id="frost" class="veil"></div>
+<div id="hurt" class="veil"></div>
+<div id="flash" class="veil"></div>
+
+<!-- During a run -->
 <div id="hud" class="hidden">
-  <div class="hud-top">
-    <div class="pill" id="hud-level">LEVEL 1</div>
-    <div class="progress">
-      <div class="progress-fill" id="hud-progress"></div>
-      <div class="progress-boss">☠</div>
-    </div>
-    <div class="pill coin"><span class="coin-ico"></span><b id="hud-coins">0</b></div>
-    <button class="icon-btn" id="btn-pause" aria-label="Pause">❚❚</button>
+  <div id="h-purse"><span class="purse"><i data-icon="coins"></i><b id="h-coins">0</b></span><span id="h-metres"></span></div>
+  <div id="route" aria-hidden="true">
+    <div class="line"></div>
+    <div class="line done" id="route-done"></div>
+    <i id="route-squad" data-icon="troops"></i>
+    <span id="route-boss"><canvas class="pic" id="route-pic"></canvas></span>
   </div>
-  <div id="hud-buffs"></div>
-  <div id="combo">
-    <b id="combo-n">×0</b>
-    <span id="combo-l">COMBO</span>
-    <div class="combo-track"><i id="combo-bar"></i></div>
+  <button class="disc" id="b-pause" aria-label="Pause"><i data-icon="pause"></i></button>
+  <div id="bossbar" class="hidden">
+    <canvas class="pic" id="boss-pic"></canvas>
+    <div class="who"><b id="boss-name"></b><span class="jp" id="boss-jp"></span><em id="boss-state"></em></div>
+    <div class="track"><i id="boss-late"></i><i id="boss-fill"></i><u></u></div>
   </div>
-  <div id="boss-bar" class="hidden">
-    <div class="boss-name" id="boss-name">☠ KAIJU ☠</div>
-    <div class="boss-track"><div id="boss-fill"></div><i class="boss-half"></i></div>
-  </div>
-  <div id="banner"></div>
-  <div id="squad-badge">4</div>
-  <div id="hint">◀ drag or move the mouse to steer ▶</div>
+  <div id="combo" aria-hidden="true"><b id="combo-n"></b><span id="combo-l"></span><i class="drain"><i id="combo-bar"></i></i></div>
+  <div id="count" aria-hidden="true"><b id="count-n"></b><span id="count-s"><i data-icon="shield"></i><b id="count-sn"></b></span></div>
+  <div id="kit" aria-label="What the squad carries"></div>
+  <button id="special" aria-label="Use the special move">
+    <span class="ring"></span>
+    <span class="face"><canvas class="pic" id="special-pic"></canvas></span>
+    <kbd>Space</kbd>
+  </button>
 </div>
 
-<!-- Main menu + upgrade shop -->
-<section id="menu" class="screen hidden">
-  <div class="menu-top">
-    <div class="toggles">
-      <button class="icon-btn" id="btn-sfx" aria-label="Sound effects">🔊</button>
-      <button class="icon-btn" id="btn-music" aria-label="Music">🎵</button>
-      <button class="icon-btn" id="btn-fx" aria-label="Glow effects" title="Glow effects">✨</button>
-    </div>
-    <div class="wallet">
-      <div class="pill star big" title="Stars earned"><span class="star-ico">★</span><b id="menu-stars">0</b></div>
-      <div class="pill coin big"><span class="coin-ico"></span><b id="menu-coins">0</b></div>
-    </div>
+<div id="draft" aria-live="polite"></div>
+<div id="tip" role="status"></div>
+<div id="toasts" role="status"></div>
+<div id="banner" aria-hidden="true"></div>
+<div id="place" aria-hidden="true"></div>
+
+<!-- The kaiju's title card -->
+<div id="cine" aria-hidden="true">
+  <i class="bar top"></i><i class="bar bot"></i>
+  <span class="jp sweep" id="cine-jp"></span>
+  <div class="card">
+    <span class="jp seal">怪獣出現</span>
+    <b id="cine-name"></b>
+    <span id="cine-title"></span>
   </div>
-  <div class="menu-head">
-    <h1 class="title">BRIDGE<br><span>BRIGADE</span></h1>
-    <p class="tagline">Grow the squad. Hold the bridge. Slay the kaiju.</p>
+</div>
+
+<!-- A commander's special -->
+<div id="cutin" aria-hidden="true">
+  <div class="strip"><i class="speed"></i><canvas class="pic" id="cutin-pic"></canvas><span class="jp" id="cutin-jp"></span><b id="cutin-move"></b></div>
+</div>
+
+<!-- Between two bridges of an endless run -->
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b class="jp">つづく</b></div>
+
+<!-- The poster: main menu -->
+<main id="menu" class="hidden">
+  <button id="rank" aria-label="Rank and what comes next">
+    <span class="hanko"><b id="rank-n">1</b></span>
+    <span class="body">
+      <b id="rank-t">Recruit</b>
+      <span class="bar"><i id="rank-bar"></i></span>
+      <span id="rank-next"></span>
+    </span>
+  </button>
+  <div id="wallet">
+    <span class="purse" title="Stars"><i data-icon="star"></i><b id="m-stars">0</b></span>
+    <span class="purse" title="Coins"><i data-icon="coins"></i><b id="m-coins">0</b></span>
+    <button class="disc" id="b-settings" aria-label="Settings"><i data-icon="gear"></i></button>
   </div>
-  <div class="menu-bottom">
-    <div class="upgrades" id="upgrades"></div>
-    <div class="picker">
-      <button class="icon-btn pick" id="btn-prev" aria-label="Previous level">◀</button>
-      <button class="btn play" id="btn-play">PLAY<small id="play-level">LEVEL 1</small></button>
-      <button class="icon-btn pick" id="btn-fwd" aria-label="Next level">▶</button>
+  <div id="poster">
+    <span class="jp" aria-hidden="true">橋旅団</span>
+    <h1 aria-label="Bridge Brigade"><span>BRIDGE</span><span>BRIGADE</span></h1>
+    <p>Grow the squad. Hold the bridge. Slay the kaiju.</p>
+  </div>
+  <div id="go">
+    <div id="modes" role="tablist" aria-label="Mode"></div>
+    <div id="plate">
+      <button class="step" id="b-prev" aria-label="Previous level"><i data-icon="left"></i></button>
+      <div class="what">
+        <span class="jp" id="p-jp"></span>
+        <b id="p-name"></b>
+        <span id="p-sub"></span>
+      </div>
+      <button class="step" id="b-next" aria-label="Next level"><i data-icon="right"></i></button>
     </div>
-    <div class="lvl-meta"><span id="lvl-biome">SUNNY STRAIT</span><span class="lvl-stars" id="lvl-stars">☆☆☆</span></div>
-    <p class="howto">Blue gates grow your squad · red gates shrink it · shoot barrels for power-ups</p>
-    <button class="link" id="btn-reset">reset progress</button>
-    <!-- "dev" in a checkout; the release workflow stamps the tag (v1.2.3) into the packaged copy -->
-    <span class="version" id="version">dev</span>
+    <button id="b-play"><b>Play</b><span class="jp" aria-hidden="true">出撃</span></button>
+  </div>
+  <nav id="nav">
+    <button data-sheet="upgrades"><i data-icon="dmg"></i><span>Upgrades</span><em id="n-upgrades"></em></button>
+    <button data-sheet="crew"><i data-icon="shirt"></i><span>Crew</span><em id="n-crew"></em></button>
+    <button data-sheet="missions"><i data-icon="star"></i><span>Missions</span><em id="n-missions"></em></button>
+    <button data-sheet="book"><i data-icon="book"></i><span>Scrapbook</span><em id="n-book"></em></button>
+  </nav>
+  <!-- "dev" in a checkout; the release workflow stamps the tag (v1.2.3) into the packaged copy -->
+  <span class="version" id="version">dev</span>
+</main>
+
+<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title">
+  <span class="jp ghost" id="s-jp" aria-hidden="true"></span>
+  <header><h2 id="s-title"></h2><button class="disc" id="b-close" aria-label="Close"><i data-icon="cross"></i></button></header>
+  <div id="s-body"></div>
+</aside>
+
+<section id="pause" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pause-t">
+  <div class="slip">
+    <span class="jp seal" aria-hidden="true">休憩</span>
+    <h2 id="pause-t">Paused</h2>
+    <div id="pause-kit"></div>
+    <div class="row">
+      <button class="btn main" id="b-resume">Resume</button>
+      <button class="btn" id="b-restart">Start over</button>
+      <button class="btn" id="b-quit">Menu</button>
+      <button class="disc" id="b-pause-set" aria-label="Settings"><i data-icon="gear"></i></button>
+    </div>
   </div>
 </section>
 
-<section id="pause" class="screen dim hidden">
-  <div class="panel">
-    <h2>PAUSED</h2>
-    <button class="btn" id="btn-resume">RESUME</button>
-    <button class="btn alt" id="btn-restart">RESTART</button>
-    <button class="btn alt" id="btn-quit">MENU</button>
-  </div>
-</section>
-
-<section id="result" class="screen dim hidden">
-  <div class="panel">
-    <h2 id="res-title">VICTORY!</h2>
-    <div class="res-stars" id="res-stars"><span>★</span><span>★</span><span>★</span></div>
-    <p id="res-sub"></p>
-    <div class="stats">
-      <div><span>Kills</span><b id="res-kills">0</b></div>
-      <div><span>Best combo</span><b id="res-combo">0</b></div>
-      <div><span>Survivors</span><b id="res-surv">0</b></div>
-      <div><span>Peak squad</span><b id="res-peak">0</b></div>
-      <div class="total"><span>Coins earned</span><b id="res-coins">0</b></div>
-    </div>
-    <button class="btn play" id="btn-next">NEXT LEVEL</button>
-    <button class="btn alt" id="btn-menu">UPGRADES</button>
-  </div>
+<!-- Tomorrow's paper: the results -->
+<section id="result" class="hidden" role="dialog" aria-modal="true" aria-labelledby="r-head">
+  <article id="paper"></article>
+  <div id="after"></div>
 </section>
 
 <div id="fatal" class="hidden">
@@ -120,10 +157,23 @@
 <script src="js/vendor/three.min.js"></script>
 <script src="js/util.js"></script>
 <script src="js/config.js"></script>
+<script src="js/meta.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/sculpt.js"></script>
 <script src="js/post.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/sea.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/kaiju.js"></script>
+<script src="js/props.js"></script>
 <script src="js/actors.js"></script>
+<script src="js/portraits.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/game.js"></script>
 <script src="js/main.js"></script>
