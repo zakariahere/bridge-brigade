@@ -111,6 +111,20 @@ every sound, the music included, is synthesised with WebAudio.
   help. Phones start with a lighter picture. All seventy or so shaders are built side by side while
   the curtain is down, so nothing stutters the first time it explodes.
 
+### How the menus are made
+
+The menus, perk cards and results look like something printed: a monster film poster, a rubber stamp,
+a picture card, and the extra edition of a newspaper.
+
+- **Plain HTML and CSS over the canvas**, without a single image file. The pictograms are drawn in
+  code, the little portraits are the game's own models, and the cards, stamps and zigzag curtain are CSS.
+- **A real photo on the front page.** When a run ends, the game takes the picture on screen, crops it
+  to the kaiju or the squad, pushes the contrast and prints it in dots, like a newspaper would.
+- **Few colours, named once.** Ink, paper, red, yellow and the rest stand at the top of `style.css`.
+- **Two typefaces, cut down to 44 KB.** They hold basic Latin and the characters the game uses. After
+  adding any other character, run `python .dev/fonts.py` with the folder that has the two original
+  `.ttf` files, or the browser borrows the character from another font.
+
 ### How it sounds
 
 There are six tunes, one per biome, and they build with your combo: first the drums, then the melody,
@@ -155,6 +169,19 @@ await __cost(30);                  // where does the time of a frame go?
 A run without a picture takes a few dozen milliseconds, which makes it practical to measure win
 rates before and after a balance change. Loading the helpers switches saving off in that tab, so
 test runs never touch real progress.
+
+What the tools are for:
+
+| Tool | What it does |
+|---|---|
+| `autopilot.js` | Plays the game by itself, with or without a picture, and says how it went. |
+| `tune.js` | The balance bench: whole careers for each setting, and where runs end. |
+| `cost.js` | Draws one moment over and over with a part switched off, to show what that part costs. |
+| `stage.js`, `view.js`, `boom.js` | Close-ups of a model, stills of any moment, an explosion step by step. |
+| `listen.js`, `harmony.js` | Play the soundtrack without a loudspeaker and measure how loud it is, and find notes that rub against their chord. |
+| `shots.js`, `studio.js` | Take the pictures on this page, and play in real time in an invisible Chrome. |
+| `boot.js`, `lab.js` | Load the helpers into the page, with shortcuts for the console. |
+| `fonts.py` | Cuts the two typefaces down to the characters in use. |
 
 The pictures on this page are taken the same way, by a script that drives an invisible Chrome. With
 the game being served, `node .dev/studio.js photos` takes them again. `node .dev/studio.js play 3`
